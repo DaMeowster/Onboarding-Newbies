@@ -42,6 +42,10 @@ A:
 
 2. **What are the core Docker components and how do they interact?**  
 
+A:
+
+יש כמה רכיבים עיקריים בDocker. ראשית, יש את הDocker client. זה הרכיב שהמשתמש מתקשר איתו כשכותבים docker run או docker build בטרמינל. הוא לא מבצע את הפעולות עצמן, אלא הוא שולח אותן לDocker engine. יכול להיות ששניהם רצים על אותו מכונה אבל זה לא חייב להיות המצב בזכות התקשורת שנכנס אליה בשאלת ההמשך.
+
 
 3. **How do networking and storage work in Docker?**  
    Explain:
