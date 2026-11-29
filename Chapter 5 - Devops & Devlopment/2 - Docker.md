@@ -63,12 +63,18 @@ A:
    - Running containers as root vs non-root  
    - Image vulnerabilities and best practices
 
+A:
+
+יש את הnamespaces ואת הcgroups בlinux. הnamespace מגדיר את מה שהcontainer יכול לראות. הוא יכול לראות רק את התהליכים, קבצים ואת ההרשאות שלו. זה גם נותן לנו הפרדה רשתית. אם לא היו לנו namespaces, אז היה לנו בעיה שcontainerים יכולים להפריע אחד לשני ובעיה באחד עלולה להקריס את כולם. הcgroups שזה control groups מגדירים כמה משאבים כל cgroup, במקרה שלנו container, יכול להשתמש בהם. להריץ container כroot אומר שיש לו הרשאות מלאות מעל מערכת ההפעלה והוא יכול לבצע כל פעולה בלי הגבלה בhost. לעומת זאת, rootless חיים בתוך הnamespace שלהם, מוגבלים אליו הרשאתית ולא יכולים סתם לבצע פעולות בhost. הראשון מאפשר יותר גמישות, השני יותר ביטחון. יכולות להיות חולשות בimageים ולא נרצה לעבוד עם כאלו עם חולשות כי זה מסוכן ומאפשר פרצות, לדוגמה Docker hub יכול להציג על חולשות ברמות שונות של image ובכך אנחנו יכולים להיות יותר מודעים לסיכון ולהמנע מהimage. הכלי docker scout יכול לבצע סריקה לחולשות, גם Synk עושה את זה לפי הdockerfile. 
+
 5. **How are Docker images built in different environments?**  
    Compare:
    - Standard Docker build  
    - Docker-in-Docker (DinD)  
    - Kaniko  
    Explain when each approach is used (e.g., CI/CD pipelines, Kubernetes).
+
+
 
 ---
 
