@@ -74,7 +74,9 @@ A:
    - Kaniko  
    Explain when each approach is used (e.g., CI/CD pipelines, Kubernetes).
 
+A:
 
+בbuild סטנדרטי הDockerfile נקרא שורה שורה ועבור כל פעולה שמשנה את הfilesystem נוצר container זמני מהimage החלקי שיש בינתיים, אליו מוספים הקבצים, והתוצאה היא commit שמכיל רק את השינויים כlayer של הimage. אם הפעולה היא רק metadata אז פשוט קובץ המטאדאטא של הjson מתעדכן. בDinD, אנחנו מריצים docker engine בתוך הcontainer. ההרצה שלו מתבצעת בcontainer אחר שהוא הsidecar שאליו אנחנו מתחברים עם docker socket. ואז אנחנו עושים את כל הפעולות בcontainer שלנו בזמן שהengine רץ בשני. 
 
 ---
 
