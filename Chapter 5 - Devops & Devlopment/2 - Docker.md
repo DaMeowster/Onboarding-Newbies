@@ -90,6 +90,34 @@ A:
 
 4. What commands are in a dockerfile?
 
+יש כמה פקודות
+
+FROM - 
+מגדיר לי מה הbase image. אם אני לא רוצה base image בכלל אז אני כותב FROM scratch שזה בונה מimage הכי בסיסי.
+
+WORKDIR - 
+ליצור תיקייה בcontainer שהיא תהיה הworking directory. 
+
+COPY - 
+
+להעתיק דברים ממערכת הקבצים אל תוך הImage.
+RUN - 
+
+מריץ את הפעולה בזמן הbuild. התוצאה נשמרת בimage. לדוגמה, להוריד חבילה. 
+
+EXPORT - 
+
+שומר על איזה port האפליקציה מאזינה לפי מה שהוא מקבל.
+
+CMD - 
+
+הפקודה הראשונה שהcontainer יריץ כשהוא מתחיל. 
+EXPOSE - 
+
+מסמן בדוקומנטציה לאיזה port של הcontainer אמורים להתחבר לתקשורת. 
+
+
+
 5. Where does the volume sit?
 
 6. Is the docker client a must have? can you do REST communication directly to the engine/daemon?
