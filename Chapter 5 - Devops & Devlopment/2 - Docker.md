@@ -77,6 +77,7 @@ A:
 A:
 
 בbuild סטנדרטי הDockerfile נקרא שורה שורה ועבור כל פעולה שמשנה את הfilesystem נוצר container זמני מהimage החלקי שיש בינתיים, אליו מוספים הקבצים, והתוצאה היא commit שמכיל רק את השינויים כlayer של הimage. אם הפעולה היא רק metadata אז פשוט קובץ המטאדאטא של הjson מתעדכן. בDinD, אנחנו מריצים docker engine בתוך הcontainer. ההרצה שלו מתבצעת בcontainer אחר שהוא הsidecar שאליו אנחנו מתחברים עם docker socket. ואז אנחנו עושים את כל הפעולות בcontainer שלנו בזמן שהengine רץ בשני. 
+הכלי Kaniko בונה imageים בתוך container או kubernetes cluster ללא הצורך בdocker engine. הוא מריץ בעצמו את כל השורות של הdockerfile בuserspace ויוצר את הimage בעצמו ולאחר מכן עושה לו push לregistry. אם אני עובד עם kubernetes, אז אני ארצה לעבוד עם kaniko כי הוא מאפשר לי לעשות את זה בלי הצורך בdocker engine עצמו ובלי תלות בdocker. אם יש לי CI/CD אז יש נוחות בdocker in docker שהbuild שלי רץ במקום נפרד. 
 
 ---
 
