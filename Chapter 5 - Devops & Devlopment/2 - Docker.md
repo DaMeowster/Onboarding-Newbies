@@ -79,6 +79,33 @@ A:
 בbuild סטנדרטי הDockerfile נקרא שורה שורה ועבור כל פעולה שמשנה את הfilesystem נוצר container זמני מהimage החלקי שיש בינתיים, אליו מוספים הקבצים, והתוצאה היא commit שמכיל רק את השינויים כlayer של הimage. אם הפעולה היא רק metadata אז פשוט קובץ המטאדאטא של הjson מתעדכן. בDinD, אנחנו מריצים docker engine בתוך הcontainer. ההרצה שלו מתבצעת בcontainer אחר שהוא הsidecar שאליו אנחנו מתחברים עם docker socket. ואז אנחנו עושים את כל הפעולות בcontainer שלנו בזמן שהengine רץ בשני. 
 הכלי Kaniko בונה imageים בתוך container או kubernetes cluster ללא הצורך בdocker engine. הוא מריץ בעצמו את כל השורות של הdockerfile בuserspace ויוצר את הimage בעצמו ולאחר מכן עושה לו push לregistry. אם אני עובד עם kubernetes, אז אני ארצה לעבוד עם kaniko כי הוא מאפשר לי לעשות את זה בלי הצורך בdocker engine עצמו ובלי תלות בdocker. אם יש לי CI/CD אז יש נוחות בdocker in docker שהbuild שלי רץ במקום נפרד. 
 
+
+### Skila Questions
+
+1. Which file is the docker image?
+
+2. How do you determine the architecture in terms of OS, like ubuntu in docker?
+
+3. Compare the commands: run, cmd, entry point
+
+4. What commands are in a dockerfile?
+
+5. Where does the volume sit?
+
+6. Is the docker client a must have? can you do REST communication directly to the engine/daemon?
+
+7. Do you write the name of the image in the dockerfile or the build command in the cmd?
+
+8. What do you need to do in docker in docker to run docket commands? 
+
+9. What is docker commit?
+
+10. What is docker . ignore? What decides what is in the image in docker build?
+
+11. What two commands open a port? and their differences
+
+12. Do you have to pull an image from the artifactory to run it?
+
 ---
 
 ### 🔄 Alternatives
