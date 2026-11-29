@@ -53,6 +53,10 @@ A:
    - Volumes vs bind mounts  
    - When to use persistent storage
 
+A:
+
+יש כמה סוגי networking בdocker. הכי פשוט והדיפולטי זה bridge, שזה דרייבר שמאפשר לקונטיינרים שעל אותו הhost לתקשר אחד עם השני. הוא מתנהג כמו switch וירטואלי ונפרד לחלוטין מהhost network. יש את הגישה של host network שהקונטיינרים משתמשים בIP של הhost. יותר מהיר כי אין שכבת אמצע, אבל פחות בטיחותי כי הcontainer יותר חשוף לעולם החיצוני. יש overlay network שמאפשר לcontainerים שבhostים שונים לתקשר. יש גם את Ipvlan שנותן לcontainerים כתובות IP מהרשת של הhost. הbind mount זה דרך לתת לcontainerים גישה לקבצים ותיקיות בhost. כל שינוי שם יתעדכן ויופיע בשני הצדדים. לעומת זאת הvolume זה אחסון שהdocker מנהל והוא נפרד מהhost filesysem. שניהם שרידים. אם נגיד אני מריץ תוכנית שכותבת לוגים, חשוב לי מאוד שהלוגים ישמרו גם אם הcontainer נופל, אפילו בעיקר אם הוא נופל כדי שאני אדע מה קרה. לכן שרידות קריטית.
+
 4. **What are the security and isolation risks in Docker?**  
    Discuss:
    - Namespaces and cgroups (high-level)  
