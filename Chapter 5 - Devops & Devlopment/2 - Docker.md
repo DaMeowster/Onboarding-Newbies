@@ -84,9 +84,16 @@ A:
 
 1. Which file is the docker image?
 
+קבצי .tar. כל שכבה של הimage שמור כtar archive נפרד בקובץ. יש גם מידע metadata על הimage ששמור בjson. יש את הmanifest files שמתאימים גרסאות image לlayers. יש את הrepositories file שמתאים שמות של imageים לIDs שלהן. 
+
 2. How do you determine the architecture in terms of OS, like ubuntu in docker?
 
-3. Compare the commands: run, cmd, entry point
+מוגדר בbase image שאנחנו משתמשים בו. 
+
+3. Compare the commands: run, cmd, entrypoint
+
+כפי שכתוב בהמשך, RUN מריץ את הפקודה בזמן הbuild. לעומת זאת, הפקודה בcmd היא הפעולה הראשונה שתתבצע בcontainer. 
+אם יש לנו cmd ואנחנו כותבים פקודה לאחר שם הimage בהרצה, הוא דורס את הcmd. לעומת זאת, אם יש לנו entrypoint אז מה שאנחנו כותבים אחרי זה עושה append לפקודה שכתובה. אפשר לשלב אותם ביחד ואז פשוט הcmd עושה append אחרי הentrypoint.
 
 4. What commands are in a dockerfile?
 
@@ -101,6 +108,11 @@ WORKDIR -
 COPY - 
 
 להעתיק דברים ממערכת הקבצים אל תוך הImage.
+
+ADD - 
+
+כמו COPY אבל אם מדובר בtar archive files הוא עושה להם extract באוםן דיפולטיבי. כנ"ל הוא גם מוריד מקישורים ויכול לעשות clone לrepos. 
+
 RUN - 
 
 מריץ את הפעולה בזמן הbuild. התוצאה נשמרת בimage. לדוגמה, להוריד חבילה. 
@@ -119,6 +131,8 @@ EXPOSE -
 
 
 5. Where does the volume sit?
+
+
 
 6. Is the docker client a must have? can you do REST communication directly to the engine/daemon?
 
