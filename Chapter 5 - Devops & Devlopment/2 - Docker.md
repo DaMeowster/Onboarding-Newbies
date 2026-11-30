@@ -179,6 +179,21 @@ VOLUME -
 
 כן. אתה לא בהכרח חייב לכתוב pull, אבל חייב לעשות לזה pull כי אתה צריך גרסה.
 
+13. What's the main usage of docker compose?
+
+אפשר בקובץ אחד להגדיר את כל הארכיטקטורה והרכיבים. אפשר לכתוב רק פקודה אחת. מבחינת תלויות, הכל מוגדר בקובץ אחד ולכן אם זה יעבוד בסביבה אחת זה יעבוד בכל מקום ויש עקביות. 
+
+14. What is docker start?
+
+מפעיל container שעשו לו pause.
+
+15. What happens if amn image doesn't get a name in build? can you change an image's name?
+
+לא יהיה לו שם. אפשר לעשות tag עם שם אחר שמתייחס לimage. החבר'ה בלי שם נקראים dangling.
+
+16. What is docker prune?
+
+מוחק את כל הdangling images.
 
 ---
 
