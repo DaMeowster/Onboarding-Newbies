@@ -128,15 +128,35 @@ EXPOSE -
 
 מסמן בדוקומנטציה לאיזה port של הcontainer אמורים להתחבר לתקשורת. 
 
+ENV - 
+
+להגדיר environment variables שתהליכים בcontainer יכולים להשתמש בהם. 
+
+ARG -
+
+להגדיר משתנים שמועברים לdockerfile בזמן בנייה. 
+
+LABEL - 
+
+להוסיף מטאדאטא לimage. 
+
+VOLUME - 
+
+להגדיר את הmount path בcontainer לvolume.
 
 
 5. Where does the volume sit?
 
+בhost, אפשר לראות אותו עם docker volume inspect.
 
 
 6. Is the docker client a must have? can you do REST communication directly to the engine/daemon?
 
+זה אפשרי לדלג עליו ושהdaemon יהיה exposed אבל זה מאוד לא מומלץ. ככה תוקף יכול להשיג גישה מלאה לengine, ליצור container עם mount לאזור רגיש ולערוך אותו מתוך הcontainer. 
+
 7. Do you write the name of the image in the dockerfile or the build command in the cmd?
+
+כותבים בbuild command בcmd
 
 8. What do you need to do in docker in docker to run docket commands? 
 
