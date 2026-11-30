@@ -168,9 +168,17 @@ VOLUME -
 
 10. What is docker . ignore? What decides what is in the image in docker build?
 
+מציין מאיזה קבצים להתעלם בbuild ולא להביא לdocker engine. בהתחלה הכל חוץ משם נשלח לdocker engine, ואז לפי פקודות כמו COPY וADD הוא מכניס לimage.
+
 11. What two commands open a port? and their differences
 
+יש את -p בהרצת container שמתאים host port מסוים לcontainer port מסוים. אפשר כמה ביחד.
+יש את -P שמתאים את כל הexposed ports של הcontainer לportים אקראים של הhost.
+
 12. Do you have to pull an image from the artifactory to run it?
+
+כן. אתה לא בהכרח חייב לכתוב pull, אבל חייב לעשות לזה pull כי אתה צריך גרסה.
+
 
 ---
 
