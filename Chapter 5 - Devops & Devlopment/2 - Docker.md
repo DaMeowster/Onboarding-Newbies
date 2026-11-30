@@ -160,7 +160,11 @@ VOLUME -
 
 8. What do you need to do in docker in docker to run docket commands? 
 
+להוריד docker ולמשוך את הdockerindocker image. לאחר מכן, להריץ את הimage עם הרשאות privileged. ואז docker execute. משם אפשר לבצע פקודות docker כרגיל.
+
 9. What is docker commit?
+
+פקודה שמאפשרת ליצור image מcontainer. הimage יכלול את הbase image וכל השכות החדשות שנוצרו עקב שינויים מריצת הcontainer. באופן אוטומטי הcontainer וכל מה שרץ בו נעצר בזמן יצירת הimage, אפשר לכבות את זה אבל אם נותנים לדגל pause את הערך false. נותנים את שם הrepo שאליו נרצה לשלוח את הimage ואת הtag שלו. אפשר גם לכתוב שינויים בפקודה. 
 
 10. What is docker . ignore? What decides what is in the image in docker build?
 
