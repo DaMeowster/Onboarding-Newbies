@@ -65,7 +65,15 @@ A:
 
 A:
 
+הרעיון הוא ככה. בk8s אנחנו עדיין צריכים הרבה קבצי manifest בשביל לעשות deploy לאפליקציה. במקום שיהיו לנו המון גרסאות שנעבוד איתן באופן ידני לכל קובץ עבור סביבות שונות וגרסאות שונות, אפשר לאחד את כולם ביחד למה שנקרא helm chart. בזכות helm, אנחנו יכולים לעשות deploy לchart שמכיל הכל בפקודה אחת. אפשר גם ככה להעביר את הכל מוכן לאנשים שאנחנו עובדים איתם. אנחנו גם יכולים להזריק ערכים אל תוך הchart בתוך הפקודה או בעזרת templating וקובץ values, מה שחוסך עוד יותר עבודה ומקל על שינויים. גם אפשר לבצע rollback נורא בקלות. לכן בסופו של דבר לכל microservice יהיה helm chart משלו ובכל סביבה יהיה לנו קובץ values שונה. אפשר בקלות לכתוב הכל בci/cd. כל פעם שעושים install או upgrade נוצר revision חדש ששמור כkubernetes secret, שמחזיק את הmanifests, charts version והvalues. הrollback יוצר revision חדש. מהזווית של helm זה כמו upgrade. אפשר עם dryrun להציג את מה שזה היה אם הrollback היה קורה. בגלל שזה שמור תחת הnamespace אם הוא נמחק אז כל ההיסטוריה נמחקת, אלא אם כן מגבים אותו בSQL Backend שאפשר לקנפג עם HELM_DRIVER.
+
+
 5. What is GitOps? Compare GitOps to DevOps. What is ArgoCD? Describe the basics operations in ArgoCD. Describe what is Iac and why do we need to use it? 
+
+A:
+
+
+
 
 ---
 
