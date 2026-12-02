@@ -76,6 +76,62 @@ A:
 
 ---
 
+
+### Skila Questions
+
+1. Give a dry defintion for openshift
+
+2. How is the leader chosen in raft election?
+
+3. By which methods do you choose the number of control plane nodes?
+
+4. What is a Daemon set?
+
+5. What is in a Deployment that isn't in a ReplicaSet?
+
+6. What is the use case for a StatefulSet?
+
+7. How is the secret encrypted in the etcd?
+
+8. Is there a different size limit between a secret and configmap?
+
+9. How does the container obtain the secret from the inside?
+
+10. To which state does the pod switch to after it finishes running? Will it get deleted?
+
+11. In what status is the pod if it doesn't have enough resources to start running?
+
+12. What is ingress? What is a route? What are the differences?
+
+13. What is a headless service?
+
+14. What is a loadbalancer in the context of services?
+
+15. What is init container?
+
+16. How do I define a storage class?
+
+17. How do the PVs or PVCs look in the yaml?
+
+18. How can you give a pod permissions?
+
+19. What is the alternative to helm in k8s?
+
+20. What is the name of the templating helm uses?
+
+21. Can you split values into different files and does the order of the files matter?
+
+22. What are tpl files?
+
+23. How does argo-cd know there was a change in git?
+
+24. What basic objects and statuses exist in argo-cd?
+
+25. What's the difference between refresh and sync?
+
+26. What basic configurations are there in argo-cd?
+
+
 # Day 2 – Hands-On Labs (Kubernetes & Helm)
 
 ### ⚠️ Important
