@@ -104,17 +104,27 @@ A:
 
 7. How is the secret encrypted in the etcd?
 
-
+הAPI server מחזיק במפתח שאיתו הוא מצפין ומפענח בעת קריאה ושמירה. 
 
 8. Is there a different size limit between a secret and configmap?
 
+לא, לשניהם יש את אותה הגבלת גודל של 1MB. 
+
 9. How does the container obtain the secret from the inside?
+
+דרך environment variable, הsecret מוזכר בהגדרה שלו. 
 
 10. To which state does the pod switch to after it finishes running? Will it get deleted?
 
+עובר לSucceeded. הוא ימחק. 
+
 11. In what status is the pod if it doesn't have enough resources to start running?
 
+הוא נשאר בPending.
+
 12. What is ingress? What is a route? What are the differences?
+
+
 
 13. What is a headless service?
 
