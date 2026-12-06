@@ -81,17 +81,30 @@ A:
 
 1. Give a dry defintion for openshift
 
+פלטפורמה שבנויה מעל Kubernetes שמנגישה מוצר DevOps מוכן.
 2. How is the leader chosen in raft election?
+
+מי שמקבל את רוב הקולות נבחר כמנהיג. מבחינת איך קובעים מי יצביע למנהיג, זה first come first serve, אם אני לא מתמודד ומישהו פנה אלי שהוא מתמודד והוא הראשון אז אצביע לו. 
 
 3. By which methods do you choose the number of control plane nodes?
 
+כדאי לפחות שלושה כדי שיהיה לנו quorum בetcd למקרה שאחד נופל. גם מספר אי זוגי כדי שלא יהיה בזבוז. אם מדובר בcluster גדול אז מומלץ אפילו חמישה. 
+
 4. What is a Daemon set?
+
+להריץ pod בצורה שעותקים שלו ירוצו על כל הnodes הזמינים דיפולטים (או חלק מסוים אם נגדיר אחרת). 
 
 5. What is in a Deployment that isn't in a ReplicaSet?
 
+מאפשר version control. אפשר לעשות rolling update, rollback וכו'. יוצר replicasets בשינויים ומטפל בהם בהתאם. 
+
 6. What is the use case for a StatefulSet?
 
+בstatefulset אז יש סדר לתזמון של הpodים. זה יתרון אם האפליקציה שלנו היא כזו שאנחנו רוצים שחלקים יעלו באופן הדרגתי על מנת שהשלב הקודם יסיים טוב ולא יהיו התנגשויות. גם אם אנחנו לא רוצים התנגשויות ואנחנו רוצים חלוקה של הpodים על העבודה, אפשר שכל pod יהיה אחראי על חלק שונה שמזוהה איתו ויהיה לו את הstorage שלו. לדוגמה postgres שיהיה לי כותב אחד וכמה קוראים. מקרים שלslaves יש logים משלהם נגיד. 
+
 7. How is the secret encrypted in the etcd?
+
+
 
 8. Is there a different size limit between a secret and configmap?
 
