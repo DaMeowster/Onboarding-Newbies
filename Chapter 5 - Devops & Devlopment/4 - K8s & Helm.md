@@ -124,15 +124,23 @@ A:
 
 12. What is ingress? What is a route? What are the differences?
 
-
+יש אוסף של חוקים שמכריעים לאן תקשורת מגיעה ומימוש של החוקים האלו. ככה אפשר לדוגמה לעבוד עם IP חיצוני אחד ולפי hostname לקשר לserviceים שונים. יש גם load balancer וhealth check מובנה. בRoute אנחנו מקשרים בין hostname לService בOpenshift, הקישור מתבצע על ידי הrouter שרץ כpod בcluster. מבחינת יכולות הם דומים, בingress צריך לקנפג את הcontroller ובכללי יותר דברים תלויים בcontroller ולכן יש הרבה גמישות אבל כן יותר קונפיגורציה. לעומת זאת בOpenshift זה יותר מונגש שיהיה קל למשתמש אבל מצד שני פחות גמישות. לעומת זאת אם אני עובד עם ingress יש לי פורטביליות אם בא לי פתאום לעזוב את Openshift ולהשתמש במשהו אחר.
 
 13. What is a headless service?
 
+מדובר בservice שאין לו cluster ip. במקום שיהיה IP אחד וload balancing, מקבלים ישירות מDNS את הIP של הpod. 
+
 14. What is a loadbalancer in the context of services?
+
+נוצר load balancer דרך הAPI של הcloud provider עם IP חיצוני. דרכו מתבצע routing לpodים הנכונים. 
 
 15. What is init container?
 
+מדובר בcontainerים שרצים בהתחלה ורק לאחר שהם מסיימים בהצלחה אז השאר רצים. לדוגמה, לחכות שservice יתחיל. 
+
 16. How do I define a storage class?
+
+
 
 17. How do the PVs or PVCs look in the yaml?
 
