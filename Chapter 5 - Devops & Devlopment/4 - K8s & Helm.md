@@ -168,12 +168,21 @@ A:
 
 23. How does argo-cd know there was a change in git?
 
+אומרים לargo-cd את שם הbranch או את הsymbolic reference והוא משווה באופן רציף בין מה שיש שם למה שיש בפועל. 
+
 24. What basic objects and statuses exist in argo-cd?
 
+יש אפליקציות שונות וכמו שאמרנו יש סטטוסים כמו sync וoutofsync. יש גם האם הוא healthy. או suspended, progressing, missing, degraded, unknown. 
 25. What's the difference between refresh and sync?
 
+הפעולה refresh עושה השוואה בין מה שבgit למצב הנוכחי בפועל ומדווחת מה השוני. מעדכנת את מצב הsync של הcluster בהתאם. מתבצע אוטומטית כל 2 דקות. לעומת זאת, sync זו הפעולה שאשכרה מבצעת את העדכון כך שהcluster יהיה מותאם לgit. 
 26. What basic configurations are there in argo-cd?
 
+יש ARGOCD_EXEC_TIMEOUT שזה זמן ריצה מקסימלי לפעולות שיוצרות manifest. 
+יש ARGOCD_GIT_ATTEMPTS_COUNT שזה מספר הפעמים שינסו פעולת git לפני ויתור. 
+יש ARGOCD_HELM_ALLOW_CONCURRENCY שמאפשר מקביליות בhelm template operations. 
+יש ARGOCD_CONTROLLER_REPLICAS שיכול להגדיל את מספר הreplicas כדי לחלק את העומס.
+יש ARGOCD_K8S_CLIENT_QPS שזה כמה בקשות בשנייה הcontroller שולח לkubernetes API.
 
 # Day 2 – Hands-On Labs (Kubernetes & Helm)
 
