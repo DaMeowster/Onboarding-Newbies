@@ -140,19 +140,31 @@ A:
 
 16. How do I define a storage class?
 
-
+קובץ yaml, מכיל provisionor, parameters, reclaimpolicy. יש גם שם שבו משתמשים בPVC. הprovision מכיל את הplugin. הreclaim policy הדיפולטי הוא למחוק, אפשר לשנות לretain. 
 
 17. How do the PVs or PVCs look in the yaml?
 
+לדוגמה בpod שלי אני למטה כותב volumes עם השם שלו ואז את השם של הPVC שאני רוצה. מבחינת ליצור את הPVC, יש את הaccessmode, סוג הstorageclass וגודל.
+
 18. How can you give a pod permissions?
+
+אפשר לעשות Rolebinding גם לServiceaccounts בנוסף לusers.
 
 19. What is the alternative to helm in k8s?
 
+יש את nelm שתומך בכל הפעולות של helm ועוד. לדוגמה, לעדכן את הCRDS בזמן upgrade. אפשר להגדיר את הdeployment order יותר לעומק מהhooks שיש בhelm בעזרת גרף. יש פעולות דומות עם resources. יש עבודה עם סודות דיפולטית במקום שצריך להוריד את הsecrets pluginc בhelm.  מה שכן כרגע אין עבודה עם argocd. 
+
 20. What is the name of the templating helm uses?
+
+הinternal templating language של go.
 
 21. Can you split values into different files and does the order of the files matter?
 
+כן אפשר עם הדגל -f. יש חשיבות לסדר, אם משתנה מקבל ערך בכמה קבצים, אז הקובץ האחרון בסדר יקבע. 
+
 22. What are tpl files?
+
+קבצי template שמתמשים בהם בtemplates אחרים. מתעלמים מהתוצאה של הקבצים הללו.
 
 23. How does argo-cd know there was a change in git?
 
