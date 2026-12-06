@@ -172,7 +172,8 @@ A:
 
 24. What basic objects and statuses exist in argo-cd?
 
-יש אפליקציות שונות וכמו שאמרנו יש סטטוסים כמו sync וoutofsync. יש גם האם הוא healthy. או suspended, progressing, missing, degraded, unknown. 
+יש אפליקציות שונות וכמו שאמרנו יש סטטוסים כמו sync וoutofsync. יש גם האם הוא healthy. או suspended, progressing, missing, degraded, unknown. יש approject, איחוד של אפליקציות. יש applicationsets שמהווים ממשק לapplications. 
+
 25. What's the difference between refresh and sync?
 
 הפעולה refresh עושה השוואה בין מה שבgit למצב הנוכחי בפועל ומדווחת מה השוני. מעדכנת את מצב הsync של הcluster בהתאם. מתבצע אוטומטית כל 2 דקות. לעומת זאת, sync זו הפעולה שאשכרה מבצעת את העדכון כך שהcluster יהיה מותאם לgit. 
