@@ -185,6 +185,20 @@ A:
 יש ARGOCD_CONTROLLER_REPLICAS שיכול להגדיל את מספר הreplicas כדי לחלק את העומס.
 יש ARGOCD_K8S_CLIENT_QPS שזה כמה בקשות בשנייה הcontroller שולח לkubernetes API.
 
+
+### Skila 2 Questions
+
+1. Is the secret encrypted on default in Openshift?
+
+2. Can a deployment reach completed? If not, then in what state does it stay?
+
+3. What's a concrete use for a headless service?
+
+4. What happens if you try to delete a linked PVC? Related to finalizer.
+
+5. How do you give a container system permissions through openshift?
+
+
 # Day 2 – Hands-On Labs (Kubernetes & Helm)
 
 ### ⚠️ Important
