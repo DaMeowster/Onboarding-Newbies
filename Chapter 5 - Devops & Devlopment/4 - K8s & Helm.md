@@ -190,14 +190,24 @@ A:
 
 1. Is the secret encrypted on default in Openshift?
 
+כן בbase64.
+
 2. Can a deployment reach completed? If not, then in what state does it stay?
+
+לא. הdeployment תמיד ירוץ עד שהוא נעצר בכוח. יהיה בrunning.
 
 3. What's a concrete use for a headless service?
 
+נגיד יש לי DB מבוזר ואני שולח את כל פעולות הכתיבה לwriterים אבל אני רוצה לשלוח פעולת read אל node ספציפי שאני רוצה, זה מאפשר לי את הגישה לבחור ולעקוף את הload balancing הדיפולטי בk8s.
+
 4. What happens if you try to delete a linked PVC? Related to finalizer.
+
+הfinalizers הם ערכים בmetadata של resource שמראים איזה פעולות צריכות להתבצע לפני מחיקת המשאב. כשאובייקט עם finalizer נמחק אז מתווסף הtimestamp של המחיקה והוא נהיה read only. לכן הPVC לא ימחק אבל הוא יהיה read only. רק כשכל הפעולות מתבצעות אז מתחילה מחיקה. 
 
 5. How do you give a container system permissions through openshift?
 
+
+דרך security context constraints. אני מגדיר עבור הdeployment שלי את הserviceaccount שלו ואת הsecurity context שלו שזה הפעולות שהוא רוצה לבצע. הadmin יוצר role ונותן לו security context constraint. עושה binding מהrole אל הserviceaccount. ואז כשמנסים לעשות deploy זה מאפשר רק אם יש עמידה בתנאים של הconstraints.
 
 # Day 2 – Hands-On Labs (Kubernetes & Helm)
 
