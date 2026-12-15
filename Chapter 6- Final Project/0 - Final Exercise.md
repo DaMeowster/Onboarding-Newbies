@@ -217,3 +217,53 @@ Explain the **reasoning behind the final design choices**.
   - S3/HDFS partitioning, cost, and performance  
   - Pipeline scaling and operational complexity
 [Template for Presentation](./asstes/Presentation%20Template.pptx)
+
+
+Questions:
+
+1. What are cons of using Spark as the first process?
+
+לוקח זמן להרים את Spark, עד שהדרייבר עולה עובר הרבה זמן. במקרה שלנו בגלל שהמידע לא כזה גדול ומוגבל בטרה, אנחנו יכולים לעבוד עם מנועי עיבוד קלים יותר כמו Polaris על מחשב אחד.
+
+2. Why can't we write directly to the DB with Jira, why have an airflow process each minute and not archive?
+
+בכנות אפשר. הסקייל שלנו מספיק קטן שאפשר לעבוד רק עם DB אחד. את התהליך archiving שאנחנו בעצם עושים כדי לשמור מספיק מידע לא צריך לעשות עם airflow אם אנחנו עדיין עובדים עם Iceberg, בעיקר אם מדובר על כל דקה שבכלל לא מובטח. אם אנחנו נשארים עם Iceberg שנראה שעדיף שלא, מספיק archive processing שדוגם לבד כל כמה זמן. השימוש בairflow לא נועד למרווחים כאלו קטנים ויווצר לחץ.
+
+3. Should you have retention on the kafka that is size based?
+
+במקרה הזה אני חושב שלא. אני גם ככה מגביל את השליחה של הeventים בbackend של הUI של כולם, ואם אני אוסיף מגבלת גודל אני עלול לאבד מידע חשוב. המקרה היחיד שבו זה מתחיל להיות הגיוני זה בdead letter queue אבל אז אני לא GDPR Compliant שזו בעיה, אז פה כנראה אוותר. 
+
+4. Why handle micro batching using airflow and not just spark only?
+
+לפעמים עדיף להשתמש בSpark structured streaming שעושה לנו את המרווחים בעצמו במקום לתזמן כל פעם עם Airflow והתקורה שבאה עם להרים איתו. אבל זה תלוי באיזה מרווחים אני רוצה לעבור על המידע שבKafka כי יש לי תקורה של spark structured streaming שכל הזמן יש לי spark cluster בפעולה. אם אני באמת מתקרב לקצב של streaming, אז כן, זה עדיף.
+
+5. How long does compaction take?
+
+בסקייל שאני עובד איתו מבחינת הקבצים ולעשות sort partition, יצא לי בחישוב שבערך 50 דקות.
+
+6. Why save a json in SQL and update it? When should you save structs in a DB? When should you not?
+
+לרוב משתמשים בזה בשביל מידע אמצע. אני אוסף מידע עם סכמות שונות ושומר כjson ולבסוף אני מעבד את זה ושומר את זה רגיל. הסיבה לא לשמור את זה כjson זה חוסר יעילות ושכפול במידע מאשר אם הייתי שומר את זה בעמודה נפרדת שגם הייתה מאפשרת לי חיפוש מהיר יותר כנראה. 
+
+7. What can be changed in the schema?
+
+בגלל שיש לי את הtimezone בזמן המשלוח אין צורך שתהיה לי עמודה נוספת, בiceberg אפשר לעשות partition לפי הtimezone עדיין, זה לא חייב להיות לפי כל העמודה. תכל'ס אפשר להחליף את הcommitים בstate. אפשר לעשות טבלה של בהינתן הstate הנוכחי וevent איך אמור להראות הstate החדש. יהיה לנו שם reached_office, sorted, delivered, cancelled, misorted, אחד מהם.
+
+8. Why save the statistics in the % query and not just the number?
+
+באמת אפשר לשמור רק את המספר כי מעניין אותי עבור העונה הנוכחית ולכן מספיק לי לבדוק בהתחלה כמה הזמנות התקבלו בכל timezone ומשם רק לספור מה הגיע. אני גם אפילו יכול לעשות את העדכון הזה דרך שכבת העיבוד שלי שעוברת על ידי הeventים ולחסוך לעצמי queries על המידע עצמו, כי אשמור את העדכונים האלו כבר בטבלה בעיבוד. 
+
+9. What should you do when your data provider sucks?
+
+חשוב שיהיה adapter באמצע שיעבד את המידע ויתרגם אותו למידע שנוח לי לעבוד איתו מבחינת הצורה שלו ותדירות הקבלה, וככה אני יכול להתאים את איך שאני מקבל את המידע במערכת הפנימית שלי לבעיה שלי במקום להיות תלוי בספק. 
+
+10. What if the API crashes since there's a DDOS?
+
+יש את הפתרון של לבצע את ניסיון הפנייה אליו בעוד פעמים כשמזהים שהוא למעלה. אבל זה לא פתרון אלא רק נותן עוד הזדמנויות. מעניין מה זה פתרון אמיתי, אולי הוא ממש בשאלה הבאה:
+
+11. What can replace the location service that already exists within Spark?
+
+זה לא בדיוק קשור לספארק האמת (אבל וידאתי עם נתי והוא כן התכוון למה שחשבתי עליו וזה עונה על השאלה הקודמת). אנחנו נקבל קורדינטות ויהיה שמור לנו את הקורדינטות של כל המשרדים שלנו (יש באזור ה200) ופשוט נחשב איזה משרד הכי קרוב בתהליך עיבודי, אפשר לדוגמה עם spark. שם הבעיה הזו כבר פתורה לחלוטין אז כן יש את הנוחות והקישור לspark. 
+
+
+
