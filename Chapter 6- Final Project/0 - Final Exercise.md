@@ -217,3 +217,31 @@ Explain the **reasoning behind the final design choices**.
   - S3/HDFS partitioning, cost, and performance  
   - Pipeline scaling and operational complexity
 [Template for Presentation](./asstes/Presentation%20Template.pptx)
+
+
+Questions:
+
+1. What are cons of using Spark as the first process?
+
+2. Why can't we write directly to the DB with Jira, why have an airflow process each minute and not archive?
+
+3. Should you have retention on the kafka that is size based?
+
+4. Why handle micro batching using airflow and not just spark only?
+
+5. How long does compaction take?
+
+6. Why save a json in SQL and update it? When should you save structs in a DB? When should you not?
+
+7. What can be changed in the schema?
+
+8. Why save the statistics in the % query and not just the number?
+
+9. What should you do when your data provider sucks?
+
+10. What if the API crashes since there's a DDOS?
+
+11. What can replace the location service that already exists within Spark?
+
+
+
